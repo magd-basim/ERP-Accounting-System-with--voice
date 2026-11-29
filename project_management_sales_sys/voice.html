@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>المحول الصوتي الفوري المستمر والملتحم</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e2e;
+            color: #cdd6f4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #313244;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 500px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+            flex: 2;
+        }
+        #clearBtn {
+            background-color: #f38ba8;
+            color: #11111b;
+            flex: 1;
+        }
+        #startBtn {
+            background-color: #2ecc71;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        #status {
+            margin-bottom: 15px;
+            color: #a6adc8;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        textarea {
+            width: 100%;
+            height: 180px;
+            background-color: #181825;
+            color: #cdd6f4;
+            border: 1px solid #45475a;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 16px;
+            box-sizing: border-box;
+            resize: none;
+            line-height: 1.6;
+        }
+        kbd {
+            background-color: #45475a;
+            color: #f5c2e7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎙️ المحول الصوتي المستمر (الحل النهائي)</h2>
+    <p id="status">اضغط على زر <kbd>Alt</kbd> للبدء والإيقاف، واضغط <kbd>Ctrl + Delete</kbd> للمسح الكلي</p>
+    
+    <div class="btn-group">
+        <button id="startBtn" onclick="toggleListening()">🎤 ابدأ التحدث (Alt)</button>
+        <button id="clearBtn" onclick="clearText()">🗑️ مسح النص (Ctrl+Delete)</button>
+    </div>
+    
+    <textarea id="resultBox" placeholder="تحدث وسأكتب خلفك بشكل مستمر ودائم بدون أي مسح تلقائي..."></textarea>
+</div>
+
+<script>
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    
+    if (!SpeechRecognition) {
+        alert("عذراً، متصفحك الحالي لا يدعم هذه التقنية الفورية. يرجى استخدام Google Chrome أو Microsoft Edge.");
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.continuous = true;       
+    recognition.interimResults = true;   
+    recognition.lang = 'ar-YE';          
+
+    const startBtn = document.getElementById('startBtn');
+    const resultBox = document.getElementById('resultBox');
+    const statusText = document.getElementById('status');
+
+    let isListening = false;
+    let ultimateConfirmedText = ''; 
+
+    function toggleListening() {
+        if (!isListening) {
+            ultimateConfirmedText = resultBox.value; 
+            isListening = true; 
+            recognition.start();
+        } else {
+            isListening = false; 
+            recognition.stop();
+        }
+    }
+
+    function clearText() {
+        ultimateConfirmedText = '';
+        resultBox.value = '';
+        resultBox.placeholder = "تحدث وسأكتب خلفك بشكل مستمر ودائم بدون أي مسح تلقائي...";
+    }
+
+    recognition.onstart = function() {
+        startBtn.textContent = "🛑 إيقاف الاستماع (Alt)";
+        startBtn.style.backgroundColor = "#e74c3c";
+        statusText.textContent = "الميكروفون مفتوح... تكلّم وسأسجل كل كلمة دون تراجع 🎙️";
+    };
+
+    recognition.onresult = function(event) {
+        let interimTranscript = '';
+        let newlyConfirmed = '';
+
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+            if (event.results[i].isFinal) {
+                newlyConfirmed += event.results[i][0].transcript + ' ';
+            } else {
+                interimTranscript += event.results[i][0].transcript;
+            }
+        }
+        
+        if (newlyConfirmed !== '') {
+            ultimateConfirmedText += newlyConfirmed;
+        }
+        
+        let liveOutput = ultimateConfirmedText + interimTranscript;
+        resultBox.value = liveOutput;
+        resultBox.scrollTop = resultBox.scrollHeight;
+
+        if (window.chrome && window.chrome.webview) {
+            window.chrome.webview.postMessage(liveOutput);
+        }
+    };
+
+    recognition.onend = function() {
+        if (isListening) {
+            try { 
+                recognition.start(); 
+            } catch(e) { console.log("إعادة تشغيل حماية الاستمرارية..."); }
+        } else {
+            startBtn.textContent = "🎤 ابدأ التحدث (Alt)";
+            startBtn.style.backgroundColor = "#2ecc71";
+            statusText.textContent = "تم إيقاف المايك. جميع النصوص محفوظة ولم يُحذف شيء.";
+        }
+    };
+
+    recognition.onerror = function(event) {
+        if (event.error !== 'no-speech') {
+            statusText.textContent = "تنبيه نظام الصوت: " + event.error;
+        }
+    };
+
+   // --- إدارة الاختصارات الحصرية الجديدة عبر F4 ---
+    window.addEventListener('keydown', function(event) {
+        // إذا ضغط المستخدم F4 للتشغيل والإيقاف
+        if (event.key === 'F4') {
+            event.preventDefault(); 
+            toggleListening();
+        }
+        
+        // اختصار الحذف الكلي عبر Ctrl + Delete
+        if (event.ctrlKey && event.key === 'Delete') {
+            event.preventDefault();
+            clearText();
+        }
+    });
+</script>
+
+</body>
+</html>

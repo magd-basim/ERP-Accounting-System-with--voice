@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+	<meta charset="utf-8">
+<title>Speech</title>
+</head>
+
+<body>
+<h2>Speech Loaded</h2>
+
+
+<script>
+
+let recognition = null;
+let running = false;
+
+function startRecognition() {
+
+    if (running)
+        return;
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    recognition = new SpeechRecognition();
+
+    recognition.lang = "ar";
+
+    recognition.continuous = true;
+
+    recognition.interimResults = false;
+
+    recognition.onresult = function (event) {
+
+        let result =
+        event.results[event.results.length - 1][0].transcript;
+
+        window.chrome.webview.postMessage(result);
+
+    };
+
+    recognition.onend = function () {
+
+        running = false;
+
+        window.chrome.webview.postMessage("__STOPPED__");
+
+    };
+
+    recognition.start();
+
+    running = true;
+
+    window.chrome.webview.postMessage("__STARTED__");
+
+}
+
+function stopRecognition() {
+
+    if (!running)
+        return;
+
+    recognition.stop();
+
+}
+
+</script>
+
+</body>
+
+</html>

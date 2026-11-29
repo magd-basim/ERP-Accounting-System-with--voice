@@ -1,0 +1,217 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	  <GenerateResourceWarnOnBinaryFormatterUse>false</GenerateResourceWarnOnBinaryFormatterUse>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BaseOutputPath>bin\Debug</BaseOutputPath>
+    <PackageOutputPath>bin\Debug</PackageOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="PL\Reports\Templates\BaseReport.html" />
+    <None Remove="PL\Reports\Templates\Logo.png" />
+    <None Remove="PL\Reports\Templates\Report.js" />
+    <None Remove="PL\Speech\speech.html" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="PL\Reports\Templates\BaseReport.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="PL\Reports\Templates\Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="PL\Reports\Templates\Report.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="PL\Reports\Templates\Report.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="PL\Speech\speech.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="envdte" Version="17.14.40260" />
+    <PackageReference Include="FastReport.Compat" Version="2026.2.1" />
+    <PackageReference Include="FastReport.OpenSource" Version="2026.2.1" />
+    <PackageReference Include="FastReport.OpenSource.Export.PdfSimple" Version="2026.2.1" />
+    <PackageReference Include="FontAwesome" Version="4.7.0" />
+    <PackageReference Include="FontAwesome.Sharp" Version="6.6.0" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.12.4" />
+    <PackageReference Include="Krypton.Toolkit" Version="100.26.1.19" />
+    <PackageReference Include="MailKit" Version="4.17.0" />
+    <PackageReference Include="MaterialSkin.2" Version="2.3.1" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.1" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4071-prerelease" />
+    <PackageReference Include="NAudio" Version="2.3.0" />
+    <PackageReference Include="ReaLTaiizor" Version="3.8.1.5" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
+    <PackageReference Include="Whisper.net" Version="1.9.1" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="PL\Speech\SpeechController.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Update="PL\Speech\SpeechForm.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+	<ItemGroup>
+	  <Reference Include="FastReport.Compat">
+	    <HintPath>..\..\..\فاست\FastReport.Compat.dll</HintPath>
+	  </Reference>
+	  <Reference Include="FastReport.Data.MySql">
+	    <HintPath>..\..\..\فاست\FastReport.Data.MySql.dll</HintPath>
+	  </Reference>
+	  <Reference Include="FastReport.DataVisualization">
+	    <HintPath>..\..\..\فاست\FastReport.DataVisualization.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Reference Include="AWSSDK.Core">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\AWSSDK.Core.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Common.Logging">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\Common.Logging.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Common.Logging.Core">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\Common.Logging.Core.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Couchbase.NetClient">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\Couchbase.NetClient.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Designer">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\Designer.exe</HintPath>
+	  </Reference>
+	  <Reference Include="DnsClient">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\DnsClient.dll</HintPath>
+	  </Reference>
+	  <Reference Include="FastReport.Compat">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\FastReport.Compat.dll</HintPath>
+	  </Reference>
+	  <Reference Include="FastReport.Data.Couchbase">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\FastReport.Data.Couchbase.dll</HintPath>
+	  </Reference>
+	  <Reference Include="FastReport.Data.Json">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\FastReport.Data.Json.dll</HintPath>
+	  </Reference>
+	  <Reference Include="FastReport.Data.MongoDB">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\FastReport.Data.MongoDB.dll</HintPath>
+	  </Reference>
+	  <Reference Include="FastReport.Data.MySql">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\FastReport.Data.MySql.dll</HintPath>
+	  </Reference>
+	  <Reference Include="FastReport.Data.OracleODPCore">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\FastReport.Data.OracleODPCore.dll</HintPath>
+	  </Reference>
+	  <Reference Include="FastReport.Data.Postgres">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\FastReport.Data.Postgres.dll</HintPath>
+	  </Reference>
+	  <Reference Include="FastReport.Data.SQLite">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\FastReport.Data.SQLite.dll</HintPath>
+	  </Reference>
+	  <Reference Include="FastReport.DataVisualization">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\FastReport.DataVisualization.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Microsoft.Bcl.AsyncInterfaces">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Microsoft.Bcl.HashCode">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\Microsoft.Bcl.HashCode.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Microsoft.Extensions.Logging.Abstractions">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+	  </Reference>
+	  <Reference Include="MongoDB.Bson">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\MongoDB.Bson.dll</HintPath>
+	  </Reference>
+	  <Reference Include="MongoDB.Driver">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\MongoDB.Driver.dll</HintPath>
+	  </Reference>
+	  <Reference Include="MongoDB.Driver.Core">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\MongoDB.Driver.Core.dll</HintPath>
+	  </Reference>
+	  <Reference Include="MongoDB.Libmongocrypt">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\MongoDB.Libmongocrypt.dll</HintPath>
+	  </Reference>
+	  <Reference Include="MySqlConnector">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\MySqlConnector.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Newtonsoft.Json">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\Newtonsoft.Json.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Npgsql">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\Npgsql.dll</HintPath>
+	  </Reference>
+	  <Reference Include="OpenTracing">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\OpenTracing.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Oracle.ManagedDataAccess">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\Oracle.ManagedDataAccess.dll</HintPath>
+	  </Reference>
+	  <Reference Include="SharpCompress">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\SharpCompress.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Snappier">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\Snappier.dll</HintPath>
+	  </Reference>
+	  <Reference Include="System.Data.SQLite">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\System.Data.SQLite.dll</HintPath>
+	  </Reference>
+	  <Reference Include="System.Diagnostics.DiagnosticSource">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\System.Diagnostics.DiagnosticSource.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Viewer">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\Viewer.exe</HintPath>
+	  </Reference>
+	  <Reference Include="ZstdSharp">
+	    <HintPath>D:\VS\FastReport.Community.2026.1.0\ZstdSharp.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="Properties\Settings.settings">
+	    <Generator>SettingsSingleFileGenerator</Generator>
+	    <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+	  </None>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="PL\Reports\Helpers\" />
+	</ItemGroup>
+
+
+</Project>

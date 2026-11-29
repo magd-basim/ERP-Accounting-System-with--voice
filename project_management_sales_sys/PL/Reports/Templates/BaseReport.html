@@ -1,0 +1,262 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{REPORT_TITLE}}</title>
+
+    <link rel="stylesheet" href="Report.css">
+
+</head>
+
+<body>
+
+    <div class="report-container">
+
+        <!-- ===================================== -->
+        <!-- Header -->
+        <!-- ===================================== -->
+
+        <div class="report-header">
+
+            <div class="logo">
+
+                <img src="{{LOGO}}" alt="Logo" />
+
+            </div>
+
+            <div class="header-info">
+
+                <h1>{{COMPANY_NAME}}</h1>
+
+                <h2>{{SYSTEM_NAME}}</h2>
+
+                <h3>{{REPORT_TITLE}}</h3>
+
+                <p>{{REPORT_DESCRIPTION}}</p>
+
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- Report Information -->
+        <!-- ===================================== -->
+
+        <div class="report-info">
+
+            <div>
+
+                <strong>الفترة :</strong>
+
+                {{FROM_DATE}}
+
+                -
+
+                {{TO_DATE}}
+
+            </div>
+
+            <div>
+
+                <strong>تاريخ الإصدار :</strong>
+
+                {{PRINT_DATE}}
+
+            </div>
+
+            <div>
+
+                <strong>وقت الإصدار :</strong>
+
+                {{PRINT_TIME}}
+
+            </div>
+
+            <div>
+
+                <strong>المستخدم :</strong>
+
+                {{USER_NAME}}
+
+            </div>
+
+        </div>
+
+        <hr class="section-line">
+
+        <!-- ===================================== -->
+        <!-- KPI Cards -->
+        <!-- ===================================== -->
+
+        {{KPI_CARDS}}
+
+        <!-- ===================================== -->
+        <!-- Charts -->
+        <!-- ===================================== -->
+
+        {{CHARTS}}
+
+        <hr class="section-line">
+
+        <!-- ===================================== -->
+        <!-- Report Sections -->
+        <!-- ===================================== -->
+
+        <div class="report-content">
+
+            {{REPORT_CONTENT}}
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- Footer -->
+        <!-- ===================================== -->
+
+        <div class="footer">
+
+            <div>
+
+                {{COMPANY_NAME}}
+
+            </div>
+
+            <div>
+
+                ERP Management System
+
+            </div>
+
+            <div>
+
+                Generated :
+
+                {{PRINT_DATE}}
+
+                -
+
+                {{PRINT_TIME}}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- Dynamic Report Data -->
+    <!-- ===================================== -->
+
+    <script>
+
+        {{SCRIPT_DATA}}
+
+    </script>
+
+    <!-- ===================================== -->
+    <!-- General Report Scripts -->
+    <!-- ===================================== -->
+
+    <script>
+
+        {{REPORT_SCRIPTS}}
+
+    </script>
+
+    <!-- ===================================== -->
+    <!-- Sales Chart -->
+    <!-- ===================================== -->
+
+    <script>
+
+        function CreateSalesChart()
+        {
+
+            const ctx =
+                document.getElementById("salesChart");
+
+            if (!ctx)
+                return;
+
+            new Chart(ctx,
+                {
+
+                    type: "bar",
+
+                    data:
+                    {
+
+                        labels:
+                            [
+                                "إجمالي المبيعات",
+                                "المدفوع",
+                                "المتبقي",
+                                "المرتجعات"
+                            ],
+
+                        datasets:
+                            [
+                                {
+
+                                    label: "القيمة",
+
+                                    data:
+                                        [
+                                            window.totalSales,
+                                            window.totalPaid,
+                                            window.totalRemaining,
+                                            window.totalReturns
+                                        ]
+
+                                }
+
+                            ]
+
+                    },
+
+                    options:
+                    {
+
+                        responsive: true,
+
+                        maintainAspectRatio: false
+
+                    }
+
+                });
+
+        }
+
+    </script>
+
+    <!-- ===================================== -->
+    <!-- Prepare Report -->
+    <!-- ===================================== -->
+
+    <script>
+
+        if (typeof PrepareReport === "function")
+        {
+
+            PrepareReport();
+
+        }
+
+        if (typeof CreateSalesChart === "function")
+        {
+
+            CreateSalesChart();
+
+        }
+
+    </script>
+
+</body>
+
+</html>
