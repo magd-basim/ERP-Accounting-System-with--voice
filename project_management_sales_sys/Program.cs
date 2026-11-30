@@ -11,8 +11,7 @@ namespace project_management_sales_sys
             ApplicationConfiguration.Initialize();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            Properties.Settings.Default.Reset();
-
+        
             if (Settings.Default.IsFirstRun || string.IsNullOrWhiteSpace(Settings.Default.ServerName))
             {
                 using (var configForm = new FRM_CONFIG())
