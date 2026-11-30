@@ -85,12 +85,17 @@ In this GitHub version, you can test and review the following working screens:
 ├── project_management_sales_sys/
 │   ├── PL/                      # Forms and UI
 │   │   └── Reports/             # Modular Reporting System
-│   │       ├── Engine/          # Report generation engine
-│   │       ├── forms/           # Report viewer forms
-│   │       ├── Helpers/         # Reporting helper utilities
-│   │       ├── Models/          # Report data models
-│   │       ├── Templates/       # Report layout templates
-│   │       └── ReportManager.cs # Central report controller
+│   │   |   ├── Engine/          # Report generation engine
+│   │   |   ├── forms/           # Report viewer forms
+│   │   |   ├── Helpers/         # Reporting helper utilities
+│   │   |   ├── Models/          # Report data models
+│   │   |   ├── Templates/       # Report layout templates
+│   │   |   └── ReportManager.cs # Central report controller
+│   │   ├── Speech/              # Voice Input Module (WebView2 + Speech API)
+│   │   │   ├── speech.html      # Speech recognition interface
+│   │   │   ├── SpeechController.cs
+│   │   │   └── SpeechForm.cs
+│   │   └── Forms...             # Core ERP screens.
 │   ├── BL/                      # Business logic classes
 │   ├── DAL/                     # Database connection layer
 │   └── Properties/              # App settings
