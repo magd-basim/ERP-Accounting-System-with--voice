@@ -54,7 +54,7 @@ namespace project_management_sales_sys.PL
 
         private void FRM_LOGIN_Load(object sender, EventArgs e)
         {
-            txtUsername.Text = "admin";
+            txtUsername.Text = "Admin";
             txtPassword.Text = "123";
         }
 

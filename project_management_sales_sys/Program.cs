@@ -11,8 +11,8 @@ namespace project_management_sales_sys
             ApplicationConfiguration.Initialize();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            
-            // 1. فحص التشغيل الأول قبل أي اتصال بقاعدة البيانات
+            Properties.Settings.Default.Reset();
+
             if (Settings.Default.IsFirstRun || string.IsNullOrWhiteSpace(Settings.Default.ServerName))
             {
                 using (var configForm = new FRM_CONFIG())
